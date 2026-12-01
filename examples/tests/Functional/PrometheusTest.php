@@ -10,7 +10,6 @@
 namespace App\Tests\Functional;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\DependencyInjection\ServicesResetter;
 
 final class PrometheusTest extends WebTestCase
 {
@@ -18,16 +17,6 @@ final class PrometheusTest extends WebTestCase
     {
         $client = self::createClient();
         $client->request('GET', '/');
-
-        // Collectors are flushed when their services are reset
-        $resetter = self::getContainer()->get('services_resetter');
-
-        if (!$resetter instanceof ServicesResetter) {
-            throw new \RuntimeException(\sprintf('The "%s" service is not a ServicesResetter.', ServicesResetter::class));
-        }
-
-        $resetter->reset();
-
         $client->request('GET', '/prometheus');
 
         self::assertResponseIsSuccessful();

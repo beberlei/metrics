@@ -28,8 +28,8 @@ final readonly class Metrics
         #[ORM\Column]
         public int $measurement,
 
-        #[ORM\Column(type: Types::DATETIME_IMMUTABLE)]
-        public \DateTimeInterface $created,
+        #[ORM\Column]
+        public \DateTimeImmutable $created,
     ) {
         $this->id = Uuid::v6()->toRfc4122();
     }
