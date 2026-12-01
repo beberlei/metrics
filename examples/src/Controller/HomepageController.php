@@ -15,28 +15,22 @@ use Beberlei\Metrics\Collector\CollectorInterface;
 use Beberlei\Metrics\Collector\GaugeableCollectorInterface;
 use Beberlei\Metrics\Collector\InMemory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
-use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class HomepageController extends AbstractController
 {
-    private readonly InMemory $memoryCollector;
-
     /**
      * @param iterable<CollectorInterface> $collectors
      */
     public function __construct(
         #[AutowireIterator(CollectorInterface::class)]
         private readonly iterable $collectors,
-        #[Target('memory')]
-        CollectorInterface $memoryCollector,
+        #[Autowire(service: 'beberlei_metrics.collector.memory')]
+        private readonly InMemory $memoryCollector,
     ) {
-        if (!$memoryCollector instanceof InMemory) {
-            throw new \InvalidArgumentException('The memory collector must be an instance of InMemory.');
-        }
-        $this->memoryCollector = $memoryCollector;
     }
 
     #[Route('/', name: 'homepage')]
