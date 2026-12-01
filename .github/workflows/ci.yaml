@@ -68,6 +68,7 @@ jobs:
                 include:
                     - php-version: "8.4"
                     - php-version: "8.5"
+                    - php-version: "8.6"
                     - php-version: "8.4"
                       composer-flags: --prefer-lowest
                       name: "(prefer lowest dependencies)"
