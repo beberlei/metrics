@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.6",
         "aws/aws-sdk-php": "^3.339",
         "beberlei/metrics": "*@dev",
         "doctrine/dbal": "^4",
