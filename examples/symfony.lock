@@ -35,7 +35,7 @@
         },
         "files": [
             "config/packages/doctrine_migrations.yaml",
-            "src/Migrations/.gitignore"
+            "migrations/.gitignore"
         ]
     },
     "php-http/discovery": {
@@ -127,8 +127,6 @@
         },
         "files": [
             ".editorconfig",
-            ".symfony.local.yaml",
-            "AGENTS.md",
             "config/packages/cache.yaml",
             "config/packages/framework.yaml",
             "config/preload.php",
