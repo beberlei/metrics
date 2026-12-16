@@ -48,6 +48,11 @@
             "symfony/runtime": true,
             "tbachert/spi": false
         },
+        "audit": {
+            "ignore-abandoned": [
+                "influxdb/influxdb-php"
+            ]
+        },
         "sort-packages": true
     },
     "autoload": {
