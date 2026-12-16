@@ -126,6 +126,10 @@ jobs:
               working-directory: examples
               run: castor start
 
+            - name: Check security issues
+              working-directory: examples
+              run: castor qa:security-audit
+
             - name: Check PHP coding standards
               working-directory: examples
               run: castor qa:cs --dry-run

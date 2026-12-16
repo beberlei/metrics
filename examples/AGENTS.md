@@ -66,7 +66,7 @@ Tools run inside the builder.
 ```bash
 castor qa                                    # everything: cs + phpstan + twig-cs + phpunit
 castor qa:cs [--dry-run]                     # PHP-CS-Fixer (.php-cs-fixer.php)
-castor qa:phpstan [-b]                       # PHPStan level 8 (phpstan.neon)
+castor qa:phpstan [-b] [--fix]               # PHPStan level 8 (phpstan.neon)
 castor qa:twig-cs                            # Twig-CS-Fixer
 castor qa:phpunit                            # PHPUnit
 ```
@@ -81,7 +81,8 @@ GitHub Actions workflow of the repository.
 
 1. **Never invoke `docker compose` by hand**: use the `docker_compose()` /
    `docker_compose_run()` functions from `.castor/docker.php` to write new tasks.
-2. **Never hardcode ports or project names**: use `variable('project_name')` etc.
+2. **Never hardcode ports or project names**: git worktree support automatically
+   isolates project/volumes/ports. Use `variable('project_name')` etc.
 3. New recurring task? Make it a Castor task (`castor.php` or `.castor/*.php`),
    not a shell script.
 4. QA tool dependencies live in `tools/<tool>/composer.json`
