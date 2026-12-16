@@ -20,7 +20,7 @@ datasources:
       jsonData:
           database: app
           sslmode: disable
-          postgresVersion: 1600
+          postgresVersion: 1800
       secureJsonData:
           password: app
 

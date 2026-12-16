@@ -52,7 +52,7 @@ Without option, the `default` context applies.
   in `/var/www`
 - The library (repository root) is mounted in `/metrics` and installed through a
   Composer `path` repository
-- PostgreSQL 16: user/pass/db = `app`/`app`, DATABASE_URL already configured
+- PostgreSQL 18: user/pass/db = `app`/`app`, DATABASE_URL already configured
 - One backend per collector: Grafana, Graphite/StatsD, InfluxDB v1 and v2, LocalStack
   (CloudWatch), Prometheus (see `infrastructure/docker/docker-compose.yml`)
 - nginx + php-fpm (service `frontend`, listening on port 8080), Traefik router, HTTPS on
