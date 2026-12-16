@@ -3,7 +3,7 @@
 Instructions for AI agents working on the example application of
 `beberlei/metrics` (this `examples/` directory).
 
-## Fundamental rule: never run PHP/Node/Composer on the host machine
+## Fundamental rule: never run PHP/Composer on the host machine
 
 Everything goes through the `builder` container, via Castor, run from this
 `examples/` directory:

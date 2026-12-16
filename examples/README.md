@@ -39,8 +39,6 @@ The Docker infrastructure provides a web stack with:
  - Traefik
  - A container with some tooling:
    - Composer
-   - Node
-   - Yarn / NPM
 
 ...and, to back every collector demonstrated on the homepage (see
 [Metrics dashboards](#metrics-dashboards) below):
@@ -157,7 +155,7 @@ use of the new certificates with `castor build && castor up` or `castor start`.
 
 ### Builder
 
-Having some composer, yarn or other modifications to make on the project?
+Having some composer or other modifications to make on the project?
 Start the builder which will give you access to a container with all these
 tools available:
 
