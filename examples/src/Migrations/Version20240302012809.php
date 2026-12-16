@@ -7,7 +7,7 @@
  * file that was distributed with this source code.
  */
 
-namespace DoctrineMigrations;
+namespace App\Migrations;
 
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
