@@ -3,7 +3,7 @@
 Instructions for AI agents working on the example application of
 `beberlei/metrics` (this `examples/` directory).
 
-## Fundamental rule: never run PHP/Node/Composer on the host machine
+## Fundamental rule: never run PHP/Composer on the host machine
 
 Everything goes through the `builder` container, via Castor, run from this
 `examples/` directory:
@@ -52,7 +52,7 @@ Without option, the `default` context applies.
   in `/var/www`
 - The library (repository root) is mounted in `/metrics` and installed through a
   Composer `path` repository
-- PostgreSQL 16: user/pass/db = `app`/`app`, DATABASE_URL already configured
+- PostgreSQL 18: user/pass/db = `app`/`app`, DATABASE_URL already configured
 - One backend per collector: Grafana, Graphite/StatsD, InfluxDB v1 and v2, LocalStack
   (CloudWatch), Prometheus (see `infrastructure/docker/docker-compose.yml`)
 - nginx + php-fpm (service `frontend`, listening on port 8080), Traefik router, HTTPS on
@@ -66,7 +66,7 @@ Tools run inside the builder.
 ```bash
 castor qa                                    # everything: cs + phpstan + twig-cs + phpunit
 castor qa:cs [--dry-run]                     # PHP-CS-Fixer (.php-cs-fixer.php)
-castor qa:phpstan [-b]                       # PHPStan level 8 (phpstan.neon)
+castor qa:phpstan [-b] [--fix]               # PHPStan level 8 (phpstan.neon)
 castor qa:twig-cs                            # Twig-CS-Fixer
 castor qa:phpunit                            # PHPUnit
 ```
@@ -81,7 +81,8 @@ GitHub Actions workflow of the repository.
 
 1. **Never invoke `docker compose` by hand**: use the `docker_compose()` /
    `docker_compose_run()` functions from `.castor/docker.php` to write new tasks.
-2. **Never hardcode ports or project names**: use `variable('project_name')` etc.
+2. **Never hardcode ports or project names**: git worktree support automatically
+   isolates project/volumes/ports. Use `variable('project_name')` etc.
 3. New recurring task? Make it a Castor task (`castor.php` or `.castor/*.php`),
    not a shell script.
 4. QA tool dependencies live in `tools/<tool>/composer.json`

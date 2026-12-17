@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.6",
         "aws/aws-sdk-php": "^3.339",
         "beberlei/metrics": "*@dev",
         "doctrine/dbal": "^4",
@@ -35,7 +35,7 @@
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12",
+        "phpunit/phpunit": "^13",
         "symfony/browser-kit": "8.2.*",
         "symfony/css-selector": "8.2.*",
         "symfony/debug-bundle": "8.2.*",
@@ -47,6 +47,11 @@
             "symfony/flex": true,
             "symfony/runtime": true,
             "tbachert/spi": false
+        },
+        "audit": {
+            "ignore-abandoned": [
+                "influxdb/influxdb-php"
+            ]
         },
         "sort-packages": true
     },

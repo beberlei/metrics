@@ -67,18 +67,6 @@ function install(): void
         io()->section('Installing PHP dependencies');
         docker_compose_run(['composer', 'install', '-n', '--prefer-dist', '--optimize-autoloader']);
     }
-    if (is_file("{$basePath}/yarn.lock")) {
-        io()->section('Installing Node.js dependencies');
-        docker_compose_run(['yarn', 'install', '--immutable']);
-    } elseif (is_file("{$basePath}/package.json")) {
-        io()->section('Installing Node.js dependencies');
-
-        if (is_file("{$basePath}/package-lock.json")) {
-            docker_compose_run(['npm', 'ci']);
-        } else {
-            docker_compose_run(['npm', 'install']);
-        }
-    }
     if (is_file("{$basePath}/importmap.php")) {
         io()->section('Installing importmap');
         docker_compose_run(['bin/console', 'importmap:install']);

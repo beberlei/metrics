@@ -1,5 +1,9 @@
 # hadolint global ignore=DL3008
 
+# The build cache depends on the permissions of the build context files, which
+# depend on the umask of the checkout (664 files with a 002 umask, 644 on the CI).
+# They are copied as late as possible, so that a cache miss only rebuilds cheap steps.
+
 FROM debian:13.8-slim AS php-base
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -26,7 +30,7 @@ ARG PHP_VERSION
 # Minimal patch version of each PHP branch, to bump after a security release: it
 # invalidates the build cache (local and registry) of the PHP packages, which would
 # keep the vulnerable version otherwise, and the build fails until Sury publishes it
-ARG PHP_MIN_VERSIONS="8.3.36 8.4.27 8.5.12"
+ARG PHP_MIN_VERSIONS="8.3.36 8.4.27 8.5.12 8.6.0"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -51,9 +55,6 @@ RUN apt-get update \
             exit 1; \
         fi; \
     done
-
-# Every PHP setting of every image: each stage enables its own ones with phpenmod
-COPY php/mods-available/ /etc/php/${PHP_VERSION}/mods-available/
 
 ENV PHP_VERSION=${PHP_VERSION}
 ENV HOME=/home/app
@@ -85,6 +86,7 @@ COPY runit/ /etc/service/
 RUN mkdir -p /etc/service/nginx/supervise /etc/service/php-fpm/supervise \
     && chmod 777 /etc/service/*/supervise/
 
+COPY php/mods-available/ /etc/php/${PHP_VERSION}/mods-available/
 RUN phpenmod app-default \
     && phpenmod -s fpm app-fpm
 
@@ -98,23 +100,15 @@ FROM php-base AS builder
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG NODEJS_VERSION=24.x
-RUN curl -s https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /usr/share/keyrings/nodesource.gpg \
-    && echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODEJS_VERSION} nodistro main" > /etc/apt/sources.list.d/nodesource.list
-
 # Default toys
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         "git" \
         "make" \
-        "nodejs" \
         "php${PHP_VERSION}-dev" \
         "unzip" \
     && apt-get clean \
-    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/* \
-    && corepack enable \
-    && yarn set version stable
+    && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /usr/share/doc/*
 
 # Install a fake sudo command
 # The real `sudo` refuses to work because the container runs as the host's
@@ -127,15 +121,11 @@ RUN apt-get update \
 #     && chmod +x /usr/local/bin/gosu \
 #     && chmod +x /usr/local/bin/sudo
 
-# Config
-RUN phpenmod app-default \
-    && phpenmod app-builder
-
 # Composer
-COPY --from=composer/composer:2.10.0 /usr/bin/composer /usr/bin/composer
+COPY --from=composer/composer:2.11.4 /usr/bin/composer /usr/bin/composer
 
 # Pie
-RUN curl -L --output /usr/local/bin/pie https://github.com/php/pie/releases/download/1.4.5/pie.phar \
+RUN curl -L --output /usr/local/bin/pie https://github.com/php/pie/releases/download/1.6.4/pie.phar \
     && chmod +x /usr/local/bin/pie
 
 # Autocompletion
@@ -164,5 +154,10 @@ RUN cat >> /etc/bash.bashrc <<'EOF'
 
 PS1='\[\e[01;33m\]$([ "$EUID" = 0 ] && echo root || echo builder) \[\e[00;32m\]\w\[\e[0m\] '
 EOF
+
+# Config
+COPY php/mods-available/ /etc/php/${PHP_VERSION}/mods-available/
+RUN phpenmod app-default \
+    && phpenmod app-builder
 
 WORKDIR /var/www
